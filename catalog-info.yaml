@@ -1,0 +1,28 @@
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: verification-broker
+  title: verification-broker
+  description: Kafka event broker for shipment-verification
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+    contract-first-idp.github.io/scm-provider: github
+    contract-first-idp.github.io/scm-host: github.com
+    contract-first-idp.github.io/domain-org: contract-first-kafka
+    contract-first-idp.github.io/domain-repo: demo-domain
+    contract-first-idp.github.io/repository-name: shipment-verification-verification-broker-resource
+  links:
+    - title: Resource repository
+      url: https://github.com/contract-first-kafka/shipment-verification-verification-broker-resource
+      icon: github
+spec:
+  type: message-broker
+  owner: group:default/domain-maintainers
+  system: system:default/shipment-verification
+  repository:
+    name: shipment-verification-verification-broker-resource
+    revision: main
+  profile: kafka
+  kafka:
+    operator: amq-streams
+    version: 4.2.0
